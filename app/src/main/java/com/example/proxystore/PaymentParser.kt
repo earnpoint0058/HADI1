@@ -23,7 +23,7 @@ object PaymentParser {
         val isIncoming = low.contains("received") || low.contains("cash in") || low.contains("got tk") || low.contains("পেয়েছেন") || low.contains("trxid") || low.contains("txn id")
         if (!isIncoming && !low.contains("tk") && !low.contains("bdt")) return null
 
-        val trxRegex = Regex("(?:trx\s*id|txn\s*id|txnid|transaction\s*id)[:\\s-]*([A-Za-z0-9]{6,20})", RegexOption.IGNORE_CASE)
+        val trxRegex = Regex("(?:trx\\s*id|txn\\s*id|txnid|transaction\\s*id)[:\\s-]*([A-Za-z0-9]{6,20})", RegexOption.IGNORE_CASE)
         val trxId = trxRegex.find(text)?.groupValues?.get(1)?.trim()?.uppercase().orEmpty()
         if (trxId.isBlank()) return null
 
